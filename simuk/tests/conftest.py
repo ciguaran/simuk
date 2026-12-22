@@ -1,6 +1,5 @@
 """Tests for Posterior SBC (method='posterior')."""
 
-import arviz as az
 import jax
 import numpy as np
 import numpyro as npo
@@ -8,6 +7,7 @@ import numpyro.distributions as dist
 import pymc as pm
 import pytest
 from numpyro.infer import MCMC, NUTS
+from arviz_base import from_dict
 
 default_rng = np.random.default_rng(1234)
 
@@ -121,7 +121,7 @@ def simple_model_numpyro_trace(numpyro_nuts_kernel):
     mcmc.run(rng_key=rng_key, y=obs_data)
 
     trace = mcmc.get_samples(group_by_chain=True)
-    simple_model_numpyro_trace = az.from_dict(
+    simple_model_numpyro_trace = from_dict(
         {
             "posterior": trace,
             # "observed_data": {"y": np.expand_dims(obs_data, 0)},
