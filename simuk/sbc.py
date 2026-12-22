@@ -500,7 +500,6 @@ class SBC:
                 if self.keep_fits:
                     self.compute_rank_statistics()
                 else:
-                    # TODO CREATE ISSUE ASKING FOR THIS
                     self.simulations = {
                         k: np.stack(v)[None, :] for k, v in self.simulations.items()
                     }

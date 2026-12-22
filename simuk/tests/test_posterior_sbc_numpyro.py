@@ -94,7 +94,6 @@ def test_posterior_sbc_with_transform(simple_model_numpyro_trace, numpyro_nuts_k
     )
     sbc_without_transforms.run_simulations()
 
-    # given a linear transform, ranks are preserved
     np.testing.assert_allclose(
         sbc_with_transforms.simulations["posterior_sbc"]["mu"],
         sbc_without_transforms.simulations["posterior_sbc"]["mu"],
