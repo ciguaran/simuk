@@ -6,8 +6,8 @@ import numpyro as npo
 import numpyro.distributions as dist
 import pymc as pm
 import pytest
+from arviz_base import from_numpyro
 from numpyro.infer import MCMC, NUTS
-from arviz_base import from_dict, from_numpyro
 
 default_rng = np.random.default_rng(1234)
 
