@@ -7,7 +7,7 @@ import numpyro.distributions as dist
 import pymc as pm
 import pytest
 from numpyro.infer import MCMC, NUTS
-from arviz_base import from_dict
+from arviz_base import from_dict, from_numpyro
 
 default_rng = np.random.default_rng(1234)
 
@@ -131,5 +131,4 @@ def simple_model_numpyro_trace(numpyro_nuts_kernel):
         coords={"y": x_obs},
         sample_dims=["chain", "draw"],
     )
-
-    yield simple_model_numpyro_trace
+    yield from_numpyro(mcmc)
