@@ -119,16 +119,5 @@ def simple_model_numpyro_trace(numpyro_nuts_kernel):
     mcmc = MCMC(numpyro_nuts_kernel, num_warmup=100, num_samples=30)
 
     mcmc.run(rng_key=rng_key, y=obs_data)
-
-    trace = mcmc.get_samples(group_by_chain=True)
-    simple_model_numpyro_trace = from_dict(
-        {
-            "posterior": trace,
-            # "observed_data": {"y": np.expand_dims(obs_data, 0)},
-            "observed_data": {"y": obs_data},
-        },
-        dims={"mu": ["chain", "draw"], "y": ["observation_idx"]},
-        coords={"y": x_obs},
-        sample_dims=["chain", "draw"],
-    )
+    mcmc.get_samples(group_by_chain=True)
     yield from_numpyro(mcmc)
